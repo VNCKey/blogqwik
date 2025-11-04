@@ -1,0 +1,178 @@
+@import "tailwindcss";
+@import "@fontsource-variable/oxanium";
+
+/* 🌊 Paleta inspirada en el Ópalo Peruano */
+@theme {
+  /* Colores personalizados */
+  --color-opal-primary: #d96494; /* Rosa coral suave (base) */
+  --color-opal-secondary: #d05bbc; /* Magenta turquesa */
+  --color-opal-accent: #ed774a; /* Naranja cálido */
+  --color-opal-neutral: #fd8707; /* Ámbar intenso */
+  --color-opal-dark: #fcc5e1; /* Rosa claro (para contraste) */
+
+  /* Paleta completa para Tailwind */
+  --color-primary: var(--color-opal-primary);
+  --color-primary-50: #fdf2f8;
+  --color-primary-100: #fce7f3;
+  --color-primary-200: #fbcfe8;
+  --color-primary-300: #f9a8d4;
+  --color-primary-400: #f472b6;
+  --color-primary-500: var(--color-opal-primary); /* #d96494 */
+  --color-primary-600: #c0517d;
+  --color-primary-700: #9d4063;
+  --color-primary-800: #7f3250;
+  --color-primary-900: #692842;
+
+  /* Puedes hacer lo mismo con secondary, accent, etc. */
+  --color-secondary: var(--color-opal-secondary);
+  --color-secondary-500: var(--color-opal-secondary);
+
+  --color-accent: var(--color-opal-accent);
+  --color-accent-500: var(--color-opal-accent);
+
+  --color-neutral: var(--color-opal-neutral);
+  --color-neutral-500: var(--color-opal-neutral);
+
+  --color-dark: var(--color-opal-dark);
+  --color-dark-500: var(--color-opal-dark);
+
+  /* Fuentes */
+  --font-sans: "Oxanium Variable", system-ui;
+  --font-title: "Poppins", ui-sans-serif, system-ui, sans-serif;
+}
+.navigation {
+  position: relative; /* ✅ Necesario para que ::after se posicione correctamente */
+  display: inline-block; /* Para que el ancho se base en el texto */
+  padding-bottom: 5px; /* Espacio para la línea */
+  text-decoration: none; /* Asegura que no haya subrayado nativo */
+}
+
+.navigation::after {
+  content: "";
+  position: absolute;
+  width: 0px;
+  height: 2px;
+  left: 0;
+  bottom: 0;
+  background: var(--color-opal-primary);
+  transition: width 0.3s ease; /* ✅ Animación suave */
+}
+
+.navigation:hover::after {
+  width: 100%;
+}
+@layer components {
+  /* Botones Modernos Inspirados en Ópalo Peruano */
+  /* Base para todos los botones: Tipografía Oxanium, bordes suaves, transiciones fluidas */
+  .btn {
+    @apply focus-visible:ring-primary-500/50 inline-flex items-center justify-center rounded-xl px-6 py-3 font-sans text-sm font-medium no-underline transition-all duration-300 ease-out select-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none;
+    /* Sombra sutil con gradiente ópalo */
+    box-shadow: 0 4px 14px 0 rgb(217 100 148 / 0.25); /* primary-500 con opacity */
+    /* Gradiente base para profundidad */
+    background: linear-gradient(
+      135deg,
+      var(--color-primary-500) 0%,
+      var(--color-secondary-500) 100%
+    );
+    color: white;
+    border: 1px solid transparent;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent
+    );
+    transition: left 0.5s ease;
+  }
+
+  .btn:hover::before {
+    left: 100%;
+  }
+  .btn:hover {
+    @apply scale-105 transform shadow-lg;
+    /* Gradiente hover más vibrante con accent */
+    background: linear-gradient(
+      135deg,
+      var(--color-primary-400) 0%,
+      var(--color-accent-500) 100%
+    );
+    box-shadow: 0 8px 25px 0 rgb(237 119 74 / 0.4); /* accent-500 con opacity */
+  }
+  .btn:active {
+    @apply scale-100;
+  }
+}
+/* 🌗 Dark mode (opcional) */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply font-sans;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+}
+
+@layer utilities {
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-fadeIn {
+    animation: fadeIn 0.2s ease-out;
+  }
+  /* Animación de rotación para gradientes ópalo (sutil brillo) */
+  @keyframes gradient-rotate {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+  .animate-gradient-rotate {
+    animation: gradient-rotate 4s ease-in-out infinite; /* Lento y suave, 4s por ciclo */
+    background-size: 400% 400%; /* Para que el gradiente "viaje" */
+  }
+
+  /* Opcional: Pulse sutil para la imagen */
+  @keyframes pulse-glow {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgb(217 100 148 / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 10px rgb(217 100 148 / 0);
+    }
+  }
+  .animate-pulse-glow {
+    animation: pulse-glow 2s linear infinite;
+  }
+}

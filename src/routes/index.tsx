@@ -1,25 +1,22 @@
 import { component$ } from "@builder.io/qwik";
 import type { DocumentHead } from "@builder.io/qwik-city";
+import Home from "~/components/ ui/layout/Home";
 
 export default component$(() => {
   return (
     <>
-      <h1>Hi 👋</h1>
-      <div>
-        Can't wait to see what you build with qwik!
-        <br />
-        Happy coding.
-      </div>
+      <Home></Home>
     </>
   );
 });
 
 export const head: DocumentHead = {
-  title: "Welcome to Qwik",
+  title: "Luis Alexander | Portafolio",
   meta: [
     {
       name: "description",
-      content: "Qwik site description",
+      content:
+        "Portafolio de Luis Alexander — desarrollador fullstack peruano con pasión por el diseño y la tecnología.",
     },
   ],
 };
